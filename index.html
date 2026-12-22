@@ -731,6 +731,79 @@
     animation: trumpJokerRainbow 7s linear infinite;
   }
 
+  @keyframes trumpJokerChameleonRainbow {
+    0% {
+      background-position: 0% 50%;
+      border-color: #f87171;
+      box-shadow:
+        0 0 21px rgba(239, 68, 68, 1),
+        0 0 42px rgba(249, 115, 22, 0.82),
+        inset 0 0 16px rgba(239, 68, 68, 0.92);
+    }
+    16.6% {
+      border-color: #fb923c;
+      box-shadow:
+        0 0 11px rgba(249, 115, 22, 0.82),
+        0 0 21px rgba(234, 179, 8, 0.42),
+        inset 0 0 8px rgba(249, 115, 22, 0.6);
+    }
+    33.3% {
+      border-color: #facc15;
+      box-shadow:
+        0 0 21px rgba(234, 179, 8, 1),
+        0 0 42px rgba(34, 197, 94, 0.82),
+        inset 0 0 16px rgba(234, 179, 8, 0.92);
+    }
+    50% {
+      background-position: 100% 50%;
+      border-color: #4ade80;
+      box-shadow:
+        0 0 11px rgba(34, 197, 94, 0.82),
+        0 0 21px rgba(56, 189, 248, 0.42),
+        inset 0 0 8px rgba(34, 197, 94, 0.6);
+    }
+    66.6% {
+      border-color: #38bdf8;
+      box-shadow:
+        0 0 21px rgba(56, 189, 248, 1),
+        0 0 42px rgba(168, 85, 247, 0.82),
+        inset 0 0 16px rgba(56, 189, 248, 0.92);
+    }
+    83.3% {
+      border-color: #c084fc;
+      box-shadow:
+        0 0 11px rgba(168, 85, 247, 0.82),
+        0 0 21px rgba(239, 68, 68, 0.42),
+        inset 0 0 8px rgba(168, 85, 247, 0.6);
+    }
+    100% {
+      background-position: 0% 50%;
+      border-color: #f87171;
+      box-shadow:
+        0 0 21px rgba(239, 68, 68, 1),
+        0 0 42px rgba(249, 115, 22, 0.82),
+        inset 0 0 16px rgba(239, 68, 68, 0.92);
+    }
+  }
+
+  #tab-single .grid-2 > .card:last-child .playing-card.trump-joker-chameleon {
+    color: #ffffff;
+    background:
+      linear-gradient(
+        120deg,
+        rgba(239, 68, 68, 0.34),
+        rgba(249, 115, 22, 0.34),
+        rgba(234, 179, 8, 0.34),
+        rgba(34, 197, 94, 0.34),
+        rgba(56, 189, 248, 0.34),
+        rgba(168, 85, 247, 0.34),
+        rgba(239, 68, 68, 0.34)
+      ),
+      #0b1120;
+    background-size: 300% 300%;
+    animation: trumpJokerChameleonRainbow 7s linear infinite;
+  }
+
   .verdict-banner {
     border-radius: 9px;
     padding: 12px 14px;
@@ -1453,7 +1526,8 @@
     #tab-single .grid-2 > .card:last-child .playing-card.non-trump-joker,
     #tab-single .grid-2 > .card:last-child .playing-card.strict-trump-joker,
     #tab-single .grid-2 > .card:last-child .playing-card.trump-joker,
-    #tab-single .grid-2 > .card:last-child .playing-card.trump-joker-light {
+    #tab-single .grid-2 > .card:last-child .playing-card.trump-joker-light,
+    #tab-single .grid-2 > .card:last-child .playing-card.trump-joker-chameleon {
       position: relative;
       overflow: hidden;
       animation: none !important;
@@ -1493,10 +1567,20 @@
         inset 0 0 7px rgba(250, 204, 21, 0.3);
     }
 
+    #tab-single .grid-2 > .card:last-child .playing-card.trump-joker-chameleon {
+      background-position: 50% 50%;
+      border-color: #c084fc;
+      box-shadow:
+        0 0 17px rgba(192, 132, 252, 0.96),
+        0 0 33px rgba(56, 189, 248, 0.63),
+        inset 0 0 12px rgba(250, 204, 21, 0.63);
+    }
+
     #tab-single .grid-2 > .card:last-child .playing-card.non-trump-joker::after,
     #tab-single .grid-2 > .card:last-child .playing-card.strict-trump-joker::after,
     #tab-single .grid-2 > .card:last-child .playing-card.trump-joker::after,
-    #tab-single .grid-2 > .card:last-child .playing-card.trump-joker-light::after {
+    #tab-single .grid-2 > .card:last-child .playing-card.trump-joker-light::after,
+    #tab-single .grid-2 > .card:last-child .playing-card.trump-joker-chameleon::after {
       content: "";
       position: absolute;
       top: -15%;
@@ -1521,7 +1605,8 @@
     }
 
     #tab-single .grid-2 > .card:last-child .playing-card.trump-joker::after,
-    #tab-single .grid-2 > .card:last-child .playing-card.trump-joker-light::after {
+    #tab-single .grid-2 > .card:last-child .playing-card.trump-joker-light::after,
+    #tab-single .grid-2 > .card:last-child .playing-card.trump-joker-chameleon::after {
       background: linear-gradient(
         90deg,
         transparent 0%,
@@ -1540,6 +1625,10 @@
     #tab-single.joker-burst-active .grid-2 > .card:last-child .playing-card.trump-joker::after,
     #tab-single.joker-burst-active .grid-2 > .card:last-child .playing-card.trump-joker-light::after {
       animation: jokerGpuSheen 2s cubic-bezier(0.36, 0.14, 0.20, 1) 1 forwards;
+    }
+
+    #tab-single.joker-chameleon-burst-active .grid-2 > .card:last-child .playing-card.trump-joker-chameleon::after {
+      animation: jokerGpuSheen 1s cubic-bezier(0.36, 0.14, 0.20, 1) 1 forwards;
     }
   }
 
@@ -1911,6 +2000,7 @@
               <option value="1" selected>♥ Черви</option>
               <option value="2">♦ Бубны</option>
               <option value="3">♣ Трефы</option>
+              <option value="4">⊘ Без козыря</option>
             </select>
           </div>
 
@@ -1944,10 +2034,20 @@
             <label for="jokerModeSelect">Правила джокеров</label>
             <select id="jokerModeSelect" disabled title="Доступно только для колоды 54 карты (с джокерами)">
               <option value="" disabled hidden>—</option>
-              <option value="color_hybrid" selected>Асимметричные (по цвету и козырю)</option>
-              <option value="strict_color">Строго по цвету (равные, не бьют друг друга)</option>
+              <option value="super_equal" selected>Равные суперкарты (не бьют друг друга)</option>
               <option value="super_hierarchy">Суперкарты с иерархией (по цвету козыря)</option>
-              <option value="super_equal">Равные суперкарты (не бьют друг друга)</option>
+              <option value="strict_color">Строго по цвету (равные, не бьют друг друга)</option>
+              <option value="color_hybrid">Асимметричные (по цвету и козырю)</option>
+              <option value="super_trump_change">Суперкарты со сменой козыря (выбор масти)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="jokerThrowSelect">Подкидывание джокера</label>
+            <select id="jokerThrowSelect" disabled title="Доступно только для колоды 54 карты (с джокерами)">
+              <option value="" disabled hidden>—</option>
+              <option value="allow" selected>Можно (джокер к джокеру)</option>
+              <option value="deny">Нельзя подкидывать</option>
             </select>
           </div>
         </div>
@@ -2086,6 +2186,7 @@
             <option value="0">♠ Пики</option>
             <option value="2">♦ Бубны</option>
             <option value="3">♣ Трефы</option>
+            <option value="4">⊘ Без козыря</option>
           </select>
         </div>
         <div class="field">
@@ -2108,10 +2209,19 @@
           <label for="batchJokerMode">Правила джокеров</label>
           <select id="batchJokerMode" disabled title="Доступно только для колоды 54 карты (с джокерами)">
             <option value="" disabled hidden>—</option>
-            <option value="color_hybrid" selected>Асимметричные (по цвету и козырю)</option>
-            <option value="strict_color">Строго по цвету (равные, не бьют друг друга)</option>
+            <option value="super_equal" selected>Равные суперкарты (не бьют друг друга)</option>
             <option value="super_hierarchy">Суперкарты с иерархией (по цвету козыря)</option>
-            <option value="super_equal">Равные суперкарты (не бьют друг друга)</option>
+            <option value="strict_color">Строго по цвету (равные, не бьют друг друга)</option>
+            <option value="color_hybrid">Асимметричные (по цвету и козырю)</option>
+            <option value="super_trump_change">Суперкарты со сменой козыря (выбор масти)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="batchJokerThrow">Подкидывание джокера</label>
+          <select id="batchJokerThrow" disabled title="Доступно только для колоды 54 карты (с джокерами)">
+            <option value="" disabled hidden>—</option>
+            <option value="allow" selected>Можно (джокер к джокеру)</option>
+            <option value="deny">Нельзя подкидывать</option>
           </select>
         </div>
         <div class="field">
@@ -2124,7 +2234,13 @@
             <option value="zugzwang_draw_p2">Поиск цугцванга (ничья и поражение И2)</option>
             <option value="only_one_win_p1">Единственный победный ход И1</option>
             <option value="only_one_draw_p1">Единственный ход на ничью И1</option>
+            <option value="only_one_win_p1_card">Единств. победный ход И1 (выбрать карту)</option>
+            <option value="only_one_draw_p1_card">Единств. ход на ничью И1 (выбрать карту)</option>
           </select>
+        </div>
+        <div class="field" id="batchTargetCardField" style="display:none;">
+          <label for="batchTargetCard">Целевая карта И1</label>
+          <select id="batchTargetCard"></select>
         </div>
         <div class="field">
           <label for="batchLimit">Макс. позиций</label>
@@ -2321,6 +2437,7 @@
   const [Z_PH_1, Z_PH_2, Z_PH_3] = genZTable(4);
   const [Z_UNB_1, Z_UNB_2, Z_UNB_3] = genZTable(55);
   const [Z_LEFT_1, Z_LEFT_2, Z_LEFT_3] = genZTable(56);
+  const [Z_TRUMP_1, Z_TRUMP_2, Z_TRUMP_3] = genZTable(5);
 
   const TT_BUCKETS = 1 << 20;
   const TT_MASK = TT_BUCKETS - 1;
@@ -2336,20 +2453,31 @@
 
   let currentSolverParamsKey = '';
 
-  function createEngine(trump, maxTableLimit, totalCards, gameMode = 'classic', jokerMode = 'color_hybrid') {
+  function createEngine(trump, maxTableLimit, totalCards, gameMode = 'classic', jokerMode = 'color_hybrid', jokerThrow = 'allow') {
     const ranks = totalCards >= 52 ? RANKS_52 : RANKS_36;
     const hasJokers = totalCards === 54;
     const numRanks = hasJokers ? 14 : (totalCards === 52 ? 13 : 9);
-    const trumpColor = (trump === 0 || trump === 3) ? 0 : 1;
+    const trumpColor = (trump === 0 || trump === 3) ? 0 : ((trump === 1 || trump === 2) ? 1 : -1);
+    const allowJokerThrow = jokerThrow !== 'deny';
+    const isDynamicTrump = jokerMode === 'super_trump_change';
 
-    const paramsKey = `${trump}|${maxTableLimit}|${totalCards}|${gameMode}|${jokerMode}`;
+    function activeTrumpOf(s) {
+      if (!isDynamicTrump) return trump;
+      return (typeof s.trump === 'number' && s.trump >= 0 && s.trump <= 4) ? s.trump : trump;
+    }
+
+    const paramsKey = `${trump}|${maxTableLimit}|${totalCards}|${gameMode}|${jokerMode}|${allowJokerThrow ? 'allow' : 'deny'}`;
     if (paramsKey !== currentSolverParamsKey) {
       clearTT();
       currentSolverParamsKey = paramsKey;
     }
 
-    const beatLo = new Int32Array(totalCards);
-    const beatHi = new Int32Array(totalCards);
+    const beatLoByTrump = new Array(5);
+    const beatHiByTrump = new Array(5);
+    for (let t = 0; t < 5; t++) {
+      beatLoByTrump[t] = new Int32Array(totalCards);
+      beatHiByTrump[t] = new Int32Array(totalCards);
+    }
     const rankLo = new Int32Array(numRanks);
     const rankHi = new Int32Array(numRanks);
 
@@ -2375,50 +2503,57 @@
       return (s === 0 || s === 3) ? 0 : 1;
     }
 
-    for (let a = 0; a < totalCards; a++) {
-      const as = a & 3;
-      const ar = a >> 2;
-      const aJoker = a >= 52;
-      const aColor = cardColor(a);
-      let lo = 0, hi = 0;
-      for (let d = 0; d < totalCards; d++) {
-        if (d === a) continue;
-        const dJoker = d >= 52;
-        let beats = false;
-        if (jokerMode === 'strict_color' && (dJoker || aJoker)) {
-          beats = dJoker && !aJoker && (cardColor(d) === aColor);
-        } else if (jokerMode === 'super_equal' && (dJoker || aJoker)) {
-          beats = dJoker && !aJoker;
-        } else if (jokerMode === 'super_hierarchy' && (dJoker || aJoker)) {
-          if (dJoker && !aJoker) {
-            beats = true;
-          } else if (dJoker && aJoker) {
+    const tStart = isDynamicTrump ? 0 : trump;
+    const tEnd = isDynamicTrump ? 4 : trump;
+    for (let t = tStart; t <= tEnd; t++) {
+      const tColor = (t === 0 || t === 3) ? 0 : ((t === 1 || t === 2) ? 1 : -1);
+      const bLo = beatLoByTrump[t];
+      const bHi = beatHiByTrump[t];
+      for (let a = 0; a < totalCards; a++) {
+        const as = a & 3;
+        const ar = a >> 2;
+        const aJoker = a >= 52;
+        const aColor = cardColor(a);
+        let lo = 0, hi = 0;
+        for (let d = 0; d < totalCards; d++) {
+          if (d === a) continue;
+          const dJoker = d >= 52;
+          let beats = false;
+          if (jokerMode === 'strict_color' && (dJoker || aJoker)) {
+            beats = dJoker && !aJoker && (cardColor(d) === aColor);
+          } else if ((jokerMode === 'super_equal' || jokerMode === 'super_trump_change') && (dJoker || aJoker)) {
+            beats = dJoker && !aJoker;
+          } else if (jokerMode === 'super_hierarchy' && (dJoker || aJoker)) {
+            if (dJoker && !aJoker) {
+              beats = true;
+            } else if (dJoker && aJoker) {
+              const dColor = d === 52 ? 0 : 1;
+              beats = (dColor === tColor) && (aColor !== tColor);
+            } else {
+              beats = false;
+            }
+          } else if (dJoker) {
             const dColor = d === 52 ? 0 : 1;
-            beats = (dColor === trumpColor) && (aColor !== trumpColor);
+            if (dColor === tColor) {
+              beats = true;
+            } else if (!aJoker) {
+              beats = (aColor === dColor) && (as !== t);
+            }
+          } else if (aJoker) {
+            beats = (d & 3) === t && (aColor !== tColor);
           } else {
-            beats = false;
+            const ds = d & 3;
+            const dr = d >> 2;
+            beats = (ds === as) ? (dr > ar) : (ds === t && as !== t);
           }
-        } else if (dJoker) {
-          const dColor = d === 52 ? 0 : 1;
-          if (dColor === trumpColor) {
-            beats = true;
-          } else if (!aJoker) {
-            beats = (aColor === dColor) && (as !== trump);
+          if (beats) {
+            if (d < 32) lo |= (1 << d);
+            else hi |= (1 << (d - 32));
           }
-        } else if (aJoker) {
-          beats = (d & 3) === trump && (aColor !== trumpColor);
-        } else {
-          const ds = d & 3;
-          const dr = d >> 2;
-          beats = (ds === as) ? (dr > ar) : (ds === trump && as !== trump);
         }
-        if (beats) {
-          if (d < 32) lo |= (1 << d);
-          else hi |= (1 << (d - 32));
-        }
+        bLo[a] = lo;
+        bHi[a] = hi;
       }
-      beatLo[a] = lo;
-      beatHi[a] = hi;
     }
 
     let nodesVisited = 0;
@@ -2441,7 +2576,7 @@
         rb |= (1 << (c >> 2));
         m ^= lsb;
       }
-      return rb;
+      return allowJokerThrow ? rb : (rb & ~(1 << 13));
     }
 
     function hasMatchingRank(hLo, hHi, rankBits) {
@@ -2466,6 +2601,10 @@
       let z1 = Z_ATK_1[s.atk] ^ Z_PH_1[s.ph] ^ Z_UNB_1[s.unb + 1] ^ Z_LEFT_1[s.left];
       let z2 = Z_ATK_2[s.atk] ^ Z_PH_2[s.ph] ^ Z_UNB_2[s.unb + 1] ^ Z_LEFT_2[s.left];
       let z3 = Z_ATK_3[s.atk] ^ Z_PH_3[s.ph] ^ Z_UNB_3[s.unb + 1] ^ Z_LEFT_3[s.left];
+      if (isDynamicTrump) {
+        const at = activeTrumpOf(s);
+        z1 ^= Z_TRUMP_1[at]; z2 ^= Z_TRUMP_2[at]; z3 ^= Z_TRUMP_3[at];
+      }
 
       let m = s.h1Lo;
       while (m !== 0) {
@@ -2528,7 +2667,7 @@
       return 99;
     }
 
-    function extractSortedCards(lo, hi, outArr) {
+    function extractSortedCards(lo, hi, outArr, curTrump = trump) {
       outArr.length = 0;
       let m = lo;
       while (m !== 0) {
@@ -2544,8 +2683,8 @@
       }
       if (outArr.length > 1) {
         outArr.sort((a, b) => {
-          const ja = a >= 52 ? 2 : ((a & 3) === trump ? 1 : 0);
-          const jb = b >= 52 ? 2 : ((b & 3) === trump ? 1 : 0);
+          const ja = a >= 52 ? 2 : ((a & 3) === curTrump ? 1 : 0);
+          const jb = b >= 52 ? 2 : ((b & 3) === curTrump ? 1 : 0);
           if (ja !== jb) return ja - jb;
           if (a >= 52 && b >= 52) return a - b;
           return (a >> 2) - (b >> 2);
@@ -2557,16 +2696,50 @@
 
     function getLegalTransitions(s, includeLabels) {
       const transitions = [];
+      const curTrump = activeTrumpOf(s);
+      const curBeatLo = beatLoByTrump[curTrump];
+      const curBeatHi = beatHiByTrump[curTrump];
       const isAtk0 = s.atk === 0;
       const atkLo = isAtk0 ? s.h1Lo : s.h2Lo;
       const atkHi = isAtk0 ? s.h1Hi : s.h2Hi;
       const defLo = isAtk0 ? s.h2Lo : s.h1Lo;
       const defHi = isAtk0 ? s.h2Hi : s.h1Hi;
 
+      function pushCardTransition(type, card, baseLabel, terminal, nextState) {
+        if (isDynamicTrump && card >= 52 && terminal === 99) {
+          for (let nt = 0; nt < 4; nt++) {
+            transitions.push({
+              type,
+              card,
+              newTrump: nt,
+              label: includeLabels ? `${baseLabel} → козырь ${SUITS[nt]}` : '',
+              terminal,
+              next: {
+                h1Lo: nextState.h1Lo, h1Hi: nextState.h1Hi,
+                h2Lo: nextState.h2Lo, h2Hi: nextState.h2Hi,
+                tblLo: nextState.tblLo, tblHi: nextState.tblHi,
+                atk: nextState.atk, ph: nextState.ph, unb: nextState.unb, left: nextState.left,
+                trump: nt
+              }
+            });
+          }
+        } else {
+          if (isDynamicTrump) nextState.trump = curTrump;
+          transitions.push({
+            type,
+            card,
+            newTrump: -1,
+            label: includeLabels ? baseLabel : '',
+            terminal,
+            next: nextState
+          });
+        }
+      }
+
       if (s.ph === 0) {
         const defCount = popCount64(defLo, defHi);
         const maxAtk = maxTableLimit < defCount ? maxTableLimit : defCount;
-        extractSortedCards(atkLo, atkHi, tmpCards);
+        extractSortedCards(atkLo, atkHi, tmpCards, curTrump);
 
         for (let i = 0; i < tmpCards.length; i++) {
           const c = tmpCards[i];
@@ -2574,12 +2747,12 @@
           const bitHi = c >= 32 ? (1 << (c - 32)) : 0;
           const nAtkLo = atkLo ^ bitLo;
           const nAtkHi = atkHi ^ bitHi;
-          transitions.push({
-            type: 'PLAY',
-            card: c,
-            label: includeLabels ? `Пойти с ${cardLabel(c, ranks)}` : '',
-            terminal: 99,
-            next: {
+          pushCardTransition(
+            'PLAY',
+            c,
+            includeLabels ? `Пойти с ${cardLabel(c, ranks)}` : '',
+            99,
+            {
               h1Lo: isAtk0 ? nAtkLo : s.h1Lo,
               h1Hi: isAtk0 ? nAtkHi : s.h1Hi,
               h2Lo: isAtk0 ? s.h2Lo : nAtkLo,
@@ -2591,13 +2764,13 @@
               unb: c,
               left: maxAtk - 1
             }
-          });
+          );
         }
       } else if (s.ph === 1) {
         const unb = s.unb;
-        const candLo = defLo & beatLo[unb];
-        const candHi = defHi & beatHi[unb];
-        extractSortedCards(candLo, candHi, tmpCards);
+        const candLo = defLo & curBeatLo[unb];
+        const candHi = defHi & curBeatHi[unb];
+        extractSortedCards(candLo, candHi, tmpCards, curTrump);
 
         for (let i = 0; i < tmpCards.length; i++) {
           const c = tmpCards[i];
@@ -2612,33 +2785,33 @@
 
           const term = checkTerm(nh1Lo, nh1Hi, nh2Lo, nh2Hi, s.atk);
           if (term !== 99) {
-            transitions.push({
-              type: 'DEFEND',
-              card: c,
-              label: includeLabels ? `Ответить ${cardLabel(c, ranks)}` : '',
-              terminal: term,
-              next: { h1Lo: nh1Lo, h1Hi: nh1Hi, h2Lo: nh2Lo, h2Hi: nh2Hi, tblLo: 0, tblHi: 0, atk: 1 - s.atk, ph: 0, unb: -1, left: 0 }
-            });
+            pushCardTransition(
+              'DEFEND',
+              c,
+              includeLabels ? `Ответить ${cardLabel(c, ranks)}` : '',
+              term,
+              { h1Lo: nh1Lo, h1Hi: nh1Hi, h2Lo: nh2Lo, h2Hi: nh2Hi, tblLo: 0, tblHi: 0, atk: 1 - s.atk, ph: 0, unb: -1, left: 0 }
+            );
           } else if (s.left === 0) {
-            transitions.push({
-              type: 'DEFEND',
-              card: c,
-              label: includeLabels ? `Ответить ${cardLabel(c, ranks)} (отбито, ход завершен)` : '',
-              terminal: 99,
-              next: { h1Lo: nh1Lo, h1Hi: nh1Hi, h2Lo: nh2Lo, h2Hi: nh2Hi, tblLo: 0, tblHi: 0, atk: 1 - s.atk, ph: 0, unb: -1, left: 0 }
-            });
+            pushCardTransition(
+              'DEFEND',
+              c,
+              includeLabels ? `Ответить ${cardLabel(c, ranks)} (отбито, ход завершен)` : '',
+              99,
+              { h1Lo: nh1Lo, h1Hi: nh1Hi, h2Lo: nh2Lo, h2Hi: nh2Hi, tblLo: 0, tblHi: 0, atk: 1 - s.atk, ph: 0, unb: -1, left: 0 }
+            );
           } else {
-            transitions.push({
-              type: 'DEFEND',
-              card: c,
-              label: includeLabels ? `Ответить ${cardLabel(c, ranks)}` : '',
-              terminal: 99,
-              next: {
+            pushCardTransition(
+              'DEFEND',
+              c,
+              includeLabels ? `Ответить ${cardLabel(c, ranks)}` : '',
+              99,
+              {
                 h1Lo: nh1Lo, h1Hi: nh1Hi, h2Lo: nh2Lo, h2Hi: nh2Hi,
                 tblLo: s.tblLo | bitLo, tblHi: s.tblHi | bitHi,
                 atk: s.atk, ph: 2, unb: -1, left: s.left
               }
-            });
+            );
           }
         }
 
@@ -2652,30 +2825,39 @@
           const nh2Lo = isAtk0 ? pDefLo : s.h2Lo;
           const nh2Hi = isAtk0 ? pDefHi : s.h2Hi;
           const term = checkTerm(nh1Lo, nh1Hi, nh2Lo, nh2Hi, s.atk);
+          const nextState = { h1Lo: nh1Lo, h1Hi: nh1Hi, h2Lo: nh2Lo, h2Hi: nh2Hi, tblLo: 0, tblHi: 0, atk: s.atk, ph: 0, unb: -1, left: 0 };
+          if (isDynamicTrump) nextState.trump = curTrump;
           transitions.push({
             type: 'TAKE',
             card: -1,
+            newTrump: -1,
             label: includeLabels ? 'Забрать карты' : '',
             terminal: term,
-            next: { h1Lo: nh1Lo, h1Hi: nh1Hi, h2Lo: nh2Lo, h2Hi: nh2Hi, tblLo: 0, tblHi: 0, atk: s.atk, ph: 0, unb: -1, left: 0 }
+            next: nextState
           });
         } else {
+          const nextState = { h1Lo: s.h1Lo, h1Hi: s.h1Hi, h2Lo: s.h2Lo, h2Hi: s.h2Hi, tblLo: s.tblLo, tblHi: s.tblHi, atk: s.atk, ph: 3, unb: -1, left: s.left };
+          if (isDynamicTrump) nextState.trump = curTrump;
           transitions.push({
             type: 'TAKE',
             card: -1,
+            newTrump: -1,
             label: includeLabels ? 'Взять карты (соперник может подкинуть)' : '',
             terminal: 99,
-            next: { h1Lo: s.h1Lo, h1Hi: s.h1Hi, h2Lo: s.h2Lo, h2Hi: s.h2Hi, tblLo: s.tblLo, tblHi: s.tblHi, atk: s.atk, ph: 3, unb: -1, left: s.left }
+            next: nextState
           });
         }
       } else if (s.ph === 2) {
         let addedBito = false;
+        const bitoNext = { h1Lo: s.h1Lo, h1Hi: s.h1Hi, h2Lo: s.h2Lo, h2Hi: s.h2Hi, tblLo: 0, tblHi: 0, atk: 1 - s.atk, ph: 0, unb: -1, left: 0 };
+        if (isDynamicTrump) bitoNext.trump = curTrump;
         const bitoMove = {
           type: 'BITO',
           card: -1,
+          newTrump: -1,
           label: includeLabels ? 'Бито (переход хода)' : '',
           terminal: 99,
-          next: { h1Lo: s.h1Lo, h1Hi: s.h1Hi, h2Lo: s.h2Lo, h2Hi: s.h2Hi, tblLo: 0, tblHi: 0, atk: 1 - s.atk, ph: 0, unb: -1, left: 0 }
+          next: bitoNext
         };
 
         if (s.left > 0) {
@@ -2687,10 +2869,10 @@
               maskHi |= rankHi[r];
             }
           }
-          extractSortedCards(atkLo & maskLo, atkHi & maskHi, tmpCards);
+          extractSortedCards(atkLo & maskLo, atkHi & maskHi, tmpCards, curTrump);
           for (let i = 0; i < tmpCards.length; i++) {
             const c = tmpCards[i];
-            if (!addedBito && (c >= 52 || (c & 3) === trump)) {
+            if (!addedBito && (c >= 52 || (c & 3) === curTrump)) {
               transitions.push(bitoMove);
               addedBito = true;
             }
@@ -2698,12 +2880,12 @@
             const bitHi = c >= 32 ? (1 << (c - 32)) : 0;
             const nAtkLo = atkLo ^ bitLo;
             const nAtkHi = atkHi ^ bitHi;
-            transitions.push({
-              type: 'THROW',
-              card: c,
-              label: includeLabels ? `Подкинуть ${cardLabel(c, ranks)}` : '',
-              terminal: 99,
-              next: {
+            pushCardTransition(
+              'THROW',
+              c,
+              includeLabels ? `Подкинуть ${cardLabel(c, ranks)}` : '',
+              99,
+              {
                 h1Lo: isAtk0 ? nAtkLo : s.h1Lo,
                 h1Hi: isAtk0 ? nAtkHi : s.h1Hi,
                 h2Lo: isAtk0 ? s.h2Lo : nAtkLo,
@@ -2715,7 +2897,7 @@
                 unb: c,
                 left: s.left - 1
               }
-            });
+            );
           }
         }
         if (!addedBito) transitions.push(bitoMove);
@@ -2729,7 +2911,7 @@
               maskHi |= rankHi[r];
             }
           }
-          extractSortedCards(atkLo & maskLo, atkHi & maskHi, tmpCards);
+          extractSortedCards(atkLo & maskLo, atkHi & maskHi, tmpCards, curTrump);
           for (let i = 0; i < tmpCards.length; i++) {
             const c = tmpCards[i];
             const bitLo = c < 32 ? (1 << c) : 0;
@@ -2744,58 +2926,61 @@
             const nh2Hi = isAtk0 ? s.h2Hi : nAtkHi;
 
             if ((nAtkLo | nAtkHi) === 0) {
-              transitions.push({
-                type: 'THROW_TAKE',
-                card: c,
-                label: includeLabels ? `Подкинуть еще ${cardLabel(c, ranks)} (победа)` : '',
-                terminal: isAtk0 ? 1 : -1,
-                next: { h1Lo: nh1Lo, h1Hi: nh1Hi, h2Lo: nh2Lo, h2Hi: nh2Hi, tblLo: 0, tblHi: 0, atk: s.atk, ph: 0, unb: -1, left: 0 }
-              });
+              pushCardTransition(
+                'THROW_TAKE',
+                c,
+                includeLabels ? `Подкинуть еще ${cardLabel(c, ranks)} (победа)` : '',
+                isAtk0 ? 1 : -1,
+                { h1Lo: nh1Lo, h1Hi: nh1Hi, h2Lo: nh2Lo, h2Hi: nh2Hi, tblLo: 0, tblHi: 0, atk: s.atk, ph: 0, unb: -1, left: 0 }
+              );
             } else if (s.left - 1 === 0 || !hasMatchingRank(nAtkLo, nAtkHi, maskToRankBits(nTblLo, nTblHi))) {
               const pDefLo = defLo | nTblLo;
               const pDefHi = defHi | nTblHi;
-              transitions.push({
-                type: 'THROW_TAKE',
-                card: c,
-                label: includeLabels ? `Подкинуть еще ${cardLabel(c, ranks)}` : '',
-                terminal: 99,
-                next: {
+              pushCardTransition(
+                'THROW_TAKE',
+                c,
+                includeLabels ? `Подкинуть еще ${cardLabel(c, ranks)}` : '',
+                99,
+                {
                   h1Lo: isAtk0 ? nh1Lo : pDefLo,
                   h1Hi: isAtk0 ? nh1Hi : pDefHi,
                   h2Lo: isAtk0 ? pDefLo : nh2Lo,
                   h2Hi: isAtk0 ? pDefHi : nh2Hi,
                   tblLo: 0, tblHi: 0, atk: s.atk, ph: 0, unb: -1, left: 0
                 }
-              });
+              );
             } else {
-              transitions.push({
-                type: 'THROW_TAKE',
-                card: c,
-                label: includeLabels ? `Подкинуть еще ${cardLabel(c, ranks)}` : '',
-                terminal: 99,
-                next: {
+              pushCardTransition(
+                'THROW_TAKE',
+                c,
+                includeLabels ? `Подкинуть еще ${cardLabel(c, ranks)}` : '',
+                99,
+                {
                   h1Lo: nh1Lo, h1Hi: nh1Hi, h2Lo: nh2Lo, h2Hi: nh2Hi,
                   tblLo: nTblLo, tblHi: nTblHi,
                   atk: s.atk, ph: 3, unb: -1, left: s.left - 1
                 }
-              });
+              );
             }
           }
         }
         const pDefLo = defLo | s.tblLo;
         const pDefHi = defHi | s.tblHi;
+        const endTakeNext = {
+          h1Lo: isAtk0 ? s.h1Lo : pDefLo,
+          h1Hi: isAtk0 ? s.h1Hi : pDefHi,
+          h2Lo: isAtk0 ? pDefLo : s.h2Lo,
+          h2Hi: isAtk0 ? pDefHi : s.h2Hi,
+          tblLo: 0, tblHi: 0, atk: s.atk, ph: 0, unb: -1, left: 0
+        };
+        if (isDynamicTrump) endTakeNext.trump = curTrump;
         transitions.push({
           type: 'END_TAKE',
           card: -1,
+          newTrump: -1,
           label: includeLabels ? 'Больше не подкидывать' : '',
           terminal: 99,
-          next: {
-            h1Lo: isAtk0 ? s.h1Lo : pDefLo,
-            h1Hi: isAtk0 ? s.h1Hi : pDefHi,
-            h2Lo: isAtk0 ? pDefLo : s.h2Lo,
-            h2Hi: isAtk0 ? pDefHi : s.h2Hi,
-            tblLo: 0, tblHi: 0, atk: s.atk, ph: 0, unb: -1, left: 0
-          }
+          next: endTakeNext
         });
       }
 
@@ -3235,10 +3420,11 @@
       let truncated = false;
 
       function shortMoveLabel(m) {
-        if (m.type === 'PLAY') return cardLabel(m.card, ranks);
-        if (m.type === 'DEFEND') return 'Ответить ' + cardLabel(m.card, ranks);
-        if (m.type === 'THROW') return 'Подкинуть ' + cardLabel(m.card, ranks);
-        if (m.type === 'THROW_TAKE') return 'Подкинуть еще ' + cardLabel(m.card, ranks);
+        const tSuffix = (typeof m.newTrump === 'number' && m.newTrump >= 0) ? ` → ${SUITS[m.newTrump]}` : '';
+        if (m.type === 'PLAY') return cardLabel(m.card, ranks) + tSuffix;
+        if (m.type === 'DEFEND') return 'Ответить ' + cardLabel(m.card, ranks) + tSuffix;
+        if (m.type === 'THROW') return 'Подкинуть ' + cardLabel(m.card, ranks) + tSuffix;
+        if (m.type === 'THROW_TAKE') return 'Подкинуть еще ' + cardLabel(m.card, ranks) + tSuffix;
         if (m.type === 'BITO') return 'Бито';
         if (m.type === 'TAKE') return 'Забрать карты';
         if (m.type === 'END_TAKE') return 'Больше не подкидывать';
@@ -3266,7 +3452,7 @@
       }
 
       function stateStr(s) {
-        return `${s.h1Lo},${s.h1Hi},${s.h2Lo},${s.h2Hi},${s.tblLo},${s.tblHi},${s.atk},${s.ph},${s.unb},${s.left}`;
+        return `${s.h1Lo},${s.h1Hi},${s.h2Lo},${s.h2Hi},${s.tblLo},${s.tblHi},${s.atk},${s.ph},${s.unb},${s.left},${activeTrumpOf(s)}`;
       }
 
       function dfs(s, parentId, depth, move, termHint, pairs) {
@@ -3291,6 +3477,7 @@
           depth,
           moveType: move ? move.type : 'ROOT',
           card: move ? move.card : -1,
+          newTrump: (move && typeof move.newTrump === 'number') ? move.newTrump : -1,
           shortLabel: move ? shortMoveLabel(move) : 'Старт',
           fullLabel: move ? move.label : 'Начальная позиция',
           val: vp.val,
@@ -3527,7 +3714,9 @@
       mode === 'zugzwang_p1_draw' ||
       mode === 'zugzwang_draw_p2' ||
       mode === 'only_one_win_p1' ||
-      mode === 'only_one_draw_p1'
+      mode === 'only_one_draw_p1' ||
+      mode === 'only_one_win_p1_card' ||
+      mode === 'only_one_draw_p1_card'
     );
 
     if (isRandomMode && totalPossible > BigInt(limit)) {
@@ -3580,9 +3769,9 @@
   self.onmessage = function (e) {
     const msg = e.data;
     if (msg.type === 'solve_single') {
-      const { id, state, trump, maxLimit, totalCards, clearCache, gameMode = 'classic', jokerMode = 'color_hybrid' } = msg;
+      const { id, state, trump, maxLimit, totalCards, clearCache, gameMode = 'classic', jokerMode = 'color_hybrid', jokerThrow = 'allow' } = msg;
       if (clearCache) clearTT();
-      const engine = createEngine(trump, maxLimit, totalCards, gameMode, jokerMode);
+      const engine = createEngine(trump, maxLimit, totalCards, gameMode, jokerMode, jokerThrow);
       const t0 = performance.now();
       let lastReport = t0;
       let curIdx = 0;
@@ -3635,19 +3824,19 @@
         elapsedMs: performance.now() - t0
       });
     } else if (msg.type === 'eval_node') {
-      const { id, state, trump, maxLimit, totalCards, gameMode = 'classic', jokerMode = 'color_hybrid' } = msg;
-      const engine = createEngine(trump, maxLimit, totalCards, gameMode, jokerMode);
+      const { id, state, trump, maxLimit, totalCards, gameMode = 'classic', jokerMode = 'color_hybrid', jokerThrow = 'allow' } = msg;
+      const engine = createEngine(trump, maxLimit, totalCards, gameMode, jokerMode, jokerThrow);
       const res = engine.evaluateAllMoves(state, null);
       self.postMessage({ type: 'eval_node_done', id, result: res });
     } else if (msg.type === 'build_tree') {
-      const { id, state, trump, maxLimit, totalCards, gameMode = 'classic', jokerMode = 'color_hybrid', maxNodes = 4000 } = msg;
-      const engine = createEngine(trump, maxLimit, totalCards, gameMode, jokerMode);
+      const { id, state, trump, maxLimit, totalCards, gameMode = 'classic', jokerMode = 'color_hybrid', jokerThrow = 'allow', maxNodes = 4000 } = msg;
+      const engine = createEngine(trump, maxLimit, totalCards, gameMode, jokerMode, jokerThrow);
       const t0 = performance.now();
       const tree = engine.buildGameTree(state, maxNodes);
       self.postMessage({ type: 'build_tree_done', id, tree, elapsedMs: performance.now() - t0 });
     } else if (msg.type === 'eval_dtm') {
-      const { id, state, trump, maxLimit, totalCards, gameMode = 'classic', jokerMode = 'color_hybrid' } = msg;
-      const engine = createEngine(trump, maxLimit, totalCards, gameMode, jokerMode);
+      const { id, state, trump, maxLimit, totalCards, gameMode = 'classic', jokerMode = 'color_hybrid', jokerThrow = 'allow' } = msg;
+      const engine = createEngine(trump, maxLimit, totalCards, gameMode, jokerMode, jokerThrow);
       const t0 = performance.now();
       let lastReport = t0;
       let curIdx = 0;
@@ -3687,8 +3876,8 @@
       const stats = engine.getStats();
       self.postMessage({ type: 'eval_dtm_done', id, result: res, stats, elapsedMs: performance.now() - t0 });
     } else if (msg.type === 'autoplay') {
-      const { id, state, trump, maxLimit, totalCards, gameMode = 'classic', jokerMode = 'color_hybrid' } = msg;
-      const engine = createEngine(trump, maxLimit, totalCards, gameMode, jokerMode);
+      const { id, state, trump, maxLimit, totalCards, gameMode = 'classic', jokerMode = 'color_hybrid', jokerThrow = 'allow' } = msg;
+      const engine = createEngine(trump, maxLimit, totalCards, gameMode, jokerMode, jokerThrow);
       const t0 = performance.now();
       let lastReport = t0;
       let curStep = 1;
@@ -3723,17 +3912,20 @@
       });
       self.postMessage({ type: 'autoplay_done', id, steps });
     } else if (msg.type === 'start_batch') {
-      const { id, n1, n2, fixed1, fixed2, excluded = [], poolSize, trump, maxLimit, mode, targetCount, gameMode = 'classic', jokerMode = 'color_hybrid' } = msg;
+      const { id, n1, n2, fixed1, fixed2, excluded = [], poolSize, trump, maxLimit, mode, targetCount, targetCard = -1, gameMode = 'classic', jokerMode = 'color_hybrid', jokerThrow = 'allow' } = msg;
       const batchDeckSize = poolSize >= 52 ? poolSize : 36;
       const poolCards = getBatchPoolCards(poolSize);
       clearTT();
-      const engine = createEngine(trump, maxLimit, batchDeckSize, gameMode, jokerMode);
+      const engine = createEngine(trump, maxLimit, batchDeckSize, gameMode, jokerMode, jokerThrow);
       const gen = dealGenerator(poolCards, n1, n2, fixed1, fixed2, excluded, mode, targetCount);
 
       let done = 0, w1 = 0, w2 = 0, dr = 0;
       let zugCount = 0, loss1Count = 0;
       const isZugMode = mode === 'zugzwang' || mode === 'zugzwang_p1_draw' || mode === 'zugzwang_draw_p2';
-      const isUniqueMode = mode === 'only_one_win_p1' || mode === 'only_one_draw_p1';
+      const isUniqueWinMode = mode === 'only_one_win_p1' || mode === 'only_one_win_p1_card';
+      const isUniqueDrawMode = mode === 'only_one_draw_p1' || mode === 'only_one_draw_p1_card';
+      const isTargetCardMode = mode === 'only_one_win_p1_card' || mode === 'only_one_draw_p1_card';
+      const isUniqueMode = isUniqueWinMode || isUniqueDrawMode;
       const expectedVal1 = mode === 'zugzwang_draw_p2' ? 0 : -1;
       const expectedVal2 = mode === 'zugzwang_p1_draw' ? 0 : 1;
       const zugValTag = mode === 'zugzwang_p1_draw' ? 'zug_p1_draw' : (mode === 'zugzwang_draw_p2' ? 'zug_draw_p2' : 'zug');
@@ -3776,31 +3968,77 @@
           let uniqueCard = -1;
           let aborted = false;
 
+          // Группируем переходы по уникальной карте (в режиме смены козыря джокер даёт 4 перехода)
+          const cardGroups = [];
+          const cardGroupMap = new Map();
           for (let i = 0; i < rootMoves.length; i++) {
             const m = rootMoves[i];
-            const mv = m.terminal !== 99 ? m.terminal : engine.alphaBeta(m.next, -1, 1);
-            if (mv === 1) {
-              winMoves++;
-              if (mode === 'only_one_win_p1') {
-                uniqueCard = m.card;
-                if (winMoves > 1) { aborted = true; break; }
-              } else {
+            let grp = cardGroupMap.get(m.card);
+            if (!grp) {
+              grp = { card: m.card, moves: [] };
+              cardGroupMap.set(m.card, grp);
+              cardGroups.push(grp);
+            }
+            grp.moves.push(m);
+          }
+
+          if (isTargetCardMode) {
+            const targetIdx = cardGroups.findIndex(g => g.card === targetCard);
+            if (targetIdx > 0) {
+              const tmp = cardGroups[0];
+              cardGroups[0] = cardGroups[targetIdx];
+              cardGroups[targetIdx] = tmp;
+            } else if (targetIdx === -1) {
+              aborted = true;
+            }
+          }
+
+          if (!aborted) {
+            for (let i = 0; i < cardGroups.length; i++) {
+              const g = cardGroups[i];
+              let bestCardVal = -2;
+              for (let j = 0; j < g.moves.length; j++) {
+                const m = g.moves[j];
+                const mv = m.terminal !== 99 ? m.terminal : engine.alphaBeta(m.next, -1, 1);
+                if (mv > bestCardVal) bestCardVal = mv;
+                if (bestCardVal === 1) break;
+              }
+              if (bestCardVal === 1) {
+                winMoves++;
+                if (isUniqueWinMode) {
+                  uniqueCard = g.card;
+                  if (winMoves > 1 || (isTargetCardMode && g.card !== targetCard)) {
+                    aborted = true;
+                    break;
+                  }
+                } else {
+                  aborted = true;
+                  break;
+                }
+              } else if (bestCardVal === 0) {
+                drawMoves++;
+                if (isUniqueDrawMode) {
+                  uniqueCard = g.card;
+                  if (drawMoves > 1 || (isTargetCardMode && g.card !== targetCard)) {
+                    aborted = true;
+                    break;
+                  }
+                }
+              } else if (isTargetCardMode && g.card === targetCard) {
                 aborted = true;
                 break;
               }
-            } else if (mv === 0) {
-              drawMoves++;
-              if (mode === 'only_one_draw_p1') {
-                uniqueCard = m.card;
-                if (drawMoves > 1) { aborted = true; break; }
+              if (isTargetCardMode && isUniqueWinMode && g.card === targetCard && bestCardVal !== 1) {
+                aborted = true;
+                break;
               }
             }
           }
 
           done++;
-          if (mode === 'only_one_win_p1') {
+          if (isUniqueWinMode) {
             if (winMoves >= 1) loss1Count++;
-            if (!aborted && winMoves === 1) {
+            if (!aborted && winMoves === 1 && (!isTargetCardMode || uniqueCard === targetCard)) {
               zugCount++;
               if (zugRecords.length < ZUG_CAP) {
                 zugRecords.push({
@@ -3815,7 +4053,7 @@
             }
           } else {
             if (winMoves === 0 && drawMoves >= 1) loss1Count++;
-            if (!aborted && winMoves === 0 && drawMoves === 1) {
+            if (!aborted && winMoves === 0 && drawMoves === 1 && (!isTargetCardMode || uniqueCard === targetCard)) {
               zugCount++;
               if (zugRecords.length < ZUG_CAP) {
                 zugRecords.push({
@@ -3901,6 +4139,7 @@
     return ranks[cardRank(c)] + SUITS[cardSuit(c)];
   }
   function suitClass(s) { return SUIT_CLASSES[s] || 'spades'; }
+  function getTrumpColor(t) { return (t === 0 || t === 3) ? 0 : ((t === 1 || t === 2) ? 1 : -1); }
 
   function loHiToCards(lo, hi, totalCards = deckSize) {
     const res = [];
@@ -3920,9 +4159,9 @@
       const jb = b >= 52 ? 2 : (cardSuit(b) === trump ? 1 : 0);
       if (ja !== jb) return ja - jb;
       if (a >= 52 && b >= 52) {
-        const trumpColor = (trump === 0 || trump === 3) ? 0 : 1;
-        const aIsTrumpJ = (a === 52 ? 0 : 1) === trumpColor ? 1 : 0;
-        const bIsTrumpJ = (b === 52 ? 0 : 1) === trumpColor ? 1 : 0;
+        const trumpColor = getTrumpColor(trump);
+        const aIsTrumpJ = trumpColor >= 0 && (a === 52 ? 0 : 1) === trumpColor ? 1 : 0;
+        const bIsTrumpJ = trumpColor >= 0 && (b === 52 ? 0 : 1) === trumpColor ? 1 : 0;
         if (aIsTrumpJ !== bIsTrumpJ) return aIsTrumpJ - bIsTrumpJ;
         return a - b;
       }
@@ -3933,16 +4172,19 @@
 
   function renderCardHTML(c, trump, ranks = getRanksForSize(deckSize), jokerMode = (typeof jokerModeSelectEl !== 'undefined' && jokerModeSelectEl ? jokerModeSelectEl.value : 'color_hybrid')) {
     if (c >= 52) {
-      const trumpColor = (trump === 0 || trump === 3) ? 0 : 1;
+      const trumpColor = getTrumpColor(trump);
       const jokerColor = c === 52 ? 0 : 1;
       const jCls = c === 52 ? 'joker-black' : 'joker-red';
-      let trumpCls = jokerColor === trumpColor ? 'trump-joker' : 'non-trump-joker';
-      if (jokerMode === 'super_equal') {
+      const isTrumpJ = trumpColor >= 0 && jokerColor === trumpColor;
+      let trumpCls = isTrumpJ ? 'trump-joker' : 'non-trump-joker';
+      if (jokerMode === 'super_trump_change') {
+        trumpCls = 'trump-joker-chameleon';
+      } else if (jokerMode === 'super_equal') {
         trumpCls = 'trump-joker';
       } else if (jokerMode === 'strict_color') {
-        trumpCls = jokerColor === trumpColor ? 'strict-trump-joker' : 'non-trump-joker';
+        trumpCls = isTrumpJ ? 'strict-trump-joker' : 'non-trump-joker';
       } else if (jokerMode === 'super_hierarchy') {
-        trumpCls = jokerColor === trumpColor ? 'trump-joker' : 'trump-joker-light';
+        trumpCls = (trumpColor < 0) ? 'trump-joker' : (isTrumpJ ? 'trump-joker' : 'trump-joker-light');
       }
       return `<span class="playing-card ${jCls} ${trumpCls}">🃏</span>`;
     }
@@ -4020,22 +4262,46 @@
   const maxTableCardsEl = document.getElementById('maxTableCards');
   const gameModeSelectEl = document.getElementById('gameModeSelect');
   const jokerModeSelectEl = document.getElementById('jokerModeSelect');
+  const jokerThrowSelectEl = document.getElementById('jokerThrowSelect');
   const solveBtn = document.getElementById('solveBtn');
 
-  let savedJokerMode = 'color_hybrid';
+  let savedJokerMode = 'super_equal';
+  let savedJokerThrow = 'allow';
   function syncJokerModeControl() {
     const enabled = deckSize === 54;
     const field = jokerModeSelectEl.closest('.field');
     if (field) field.classList.toggle('is-disabled', !enabled);
+    const throwField = jokerThrowSelectEl.closest('.field');
+    if (throwField) throwField.classList.toggle('is-disabled', !enabled);
     if (!enabled) {
       if (jokerModeSelectEl.value) savedJokerMode = jokerModeSelectEl.value;
       jokerModeSelectEl.value = '';
       jokerModeSelectEl.disabled = true;
       jokerModeSelectEl.title = 'Доступно только для колоды 54 карты (с джокерами)';
+      if (jokerThrowSelectEl.value) savedJokerThrow = jokerThrowSelectEl.value;
+      jokerThrowSelectEl.value = '';
+      jokerThrowSelectEl.disabled = true;
+      jokerThrowSelectEl.title = 'Доступно только для колоды 54 карты (с джокерами)';
     } else {
+      const noTrump = getTrump() === 4;
+      Array.from(jokerModeSelectEl.options).forEach(opt => {
+        if (opt.value === 'color_hybrid' || opt.value === 'super_hierarchy') {
+          opt.disabled = noTrump;
+        }
+      });
+      if (noTrump && (savedJokerMode === 'color_hybrid' || savedJokerMode === 'super_hierarchy')) {
+        savedJokerMode = savedJokerMode === 'super_hierarchy' ? 'super_equal' : 'strict_color';
+      }
       jokerModeSelectEl.disabled = false;
-      jokerModeSelectEl.value = savedJokerMode || 'color_hybrid';
-      jokerModeSelectEl.title = 'При подкидывании оба джокера считаются картами одного ранга (джокер к джокеру)';
+      jokerModeSelectEl.value = savedJokerMode || 'super_equal';
+      jokerThrowSelectEl.disabled = false;
+      jokerThrowSelectEl.value = savedJokerThrow || 'allow';
+      jokerModeSelectEl.title = noTrump
+        ? 'В режиме «Без козыря» доступны только режимы джокеров без привязки к цвету козыря'
+        : (savedJokerThrow === 'deny'
+          ? 'Подкидывание джокеров отключено: ими можно только заходить и отбиваться'
+          : 'При подкидывании оба джокера считаются картами одного ранга (джокер к джокеру)');
+      jokerThrowSelectEl.title = 'Определяет, можно ли подкидывать второй джокер, когда первый уже на столе';
     }
   }
   const cancelSolveBtn = document.getElementById('cancelSolveBtn');
@@ -4189,28 +4455,30 @@
     const current = treeHistory[treeHistory.length - 1];
     const s = current.state;
 
-    const p1Cards = sortCardsForDisplay(loHiToCards(s.h1Lo, s.h1Hi, totalCards), trump);
-    const p2Cards = sortCardsForDisplay(loHiToCards(s.h2Lo, s.h2Hi, totalCards), trump);
+    const jMode = solvedConfig.jokerMode || 'color_hybrid';
+    const activeTrump = (jMode === 'super_trump_change' && typeof s.trump === 'number') ? s.trump : trump;
+    const p1Cards = sortCardsForDisplay(loHiToCards(s.h1Lo, s.h1Hi, totalCards), activeTrump);
+    const p2Cards = sortCardsForDisplay(loHiToCards(s.h2Lo, s.h2Hi, totalCards), activeTrump);
 
     document.getElementById('boardP1Label').textContent = `Игрок 1 (${p1Cards.length})${s.atk === 0 ? ' • Ходит' : ' • Отвечает'}`;
     document.getElementById('boardP2Label').textContent = `Игрок 2 (${p2Cards.length})${s.atk === 1 ? ' • Ходит' : ' • Отвечает'}`;
-    const jMode = solvedConfig.jokerMode || 'color_hybrid';
-    document.getElementById('boardP1Cards').innerHTML = p1Cards.length ? p1Cards.map(c => renderCardHTML(c, trump, ranks, jMode)).join('') : '<span style="color:var(--muted);font-size:0.8rem;">Нет карт</span>';
-    document.getElementById('boardP2Cards').innerHTML = p2Cards.length ? p2Cards.map(c => renderCardHTML(c, trump, ranks, jMode)).join('') : '<span style="color:var(--muted);font-size:0.8rem;">Нет карт</span>';
+    document.getElementById('boardP1Cards').innerHTML = p1Cards.length ? p1Cards.map(c => renderCardHTML(c, activeTrump, ranks, jMode)).join('') : '<span style="color:var(--muted);font-size:0.8rem;">Нет карт</span>';
+    document.getElementById('boardP2Cards').innerHTML = p2Cards.length ? p2Cards.map(c => renderCardHTML(c, activeTrump, ranks, jMode)).join('') : '<span style="color:var(--muted);font-size:0.8rem;">Нет карт</span>';
 
     const pairsEl = document.getElementById('tablePairs');
     if (current.pairs.length === 0) {
       pairsEl.innerHTML = '<span style="color:#a7f3d0;font-size:0.82rem;">Стол пуст</span>';
     } else {
       pairsEl.innerHTML = current.pairs.map(p => {
-        const defHtml = p.def !== null ? `<span style="color:#a7f3d0">→</span>${renderCardHTML(p.def, trump, ranks, jMode)}` : '<span style="color:#fde68a;font-size:0.78rem;">(не отбито)</span>';
-        return `<div class="pair-slot">${renderCardHTML(p.atk, trump, ranks, jMode)}${defHtml}</div>`;
+        const defHtml = p.def !== null ? `<span style="color:#a7f3d0">→</span>${renderCardHTML(p.def, activeTrump, ranks, jMode)}` : '<span style="color:#fde68a;font-size:0.78rem;">(не отбито)</span>';
+        return `<div class="pair-slot">${renderCardHTML(p.atk, activeTrump, ranks, jMode)}${defHtml}</div>`;
       }).join('');
     }
 
     const phaseNames = ['Начало хода', 'Защита', 'Подкидывание / Бито', 'Подкинуть еще (соперник забирает)'];
     document.getElementById('boardStatus').textContent = `Фаза: ${phaseNames[s.ph]}`;
-    document.getElementById('boardMeta').textContent = `Козырь: ${SUITS[trump]}`;
+    const trumpChangedNote = (jMode === 'super_trump_change' && activeTrump !== trump) ? ' (изменён джокером)' : '';
+    document.getElementById('boardMeta').textContent = activeTrump === 4 ? 'Без козыря' : `Козырь: ${SUITS[activeTrump]}${trumpChangedNote}`;
 
     const histEl = document.getElementById('historyBar');
     histEl.innerHTML = '<span>Ходы:</span>';
@@ -4272,7 +4540,9 @@
     evalResult.moves.forEach(m => {
       const row = document.createElement('div');
       row.className = 'move-item';
-      const cardTag = m.card >= 0 ? renderCardHTML(m.card, trump, ranks, solvedConfig.jokerMode || 'color_hybrid') : '';
+      const jMode = solvedConfig.jokerMode || 'color_hybrid';
+      const activeTrump = (jMode === 'super_trump_change' && typeof s.trump === 'number') ? s.trump : trump;
+      const cardTag = m.card >= 0 ? renderCardHTML(m.card, activeTrump, ranks, jMode) : '';
       row.innerHTML = `
         <div style="display:flex;align-items:center;gap:8px;">
           ${cardTag}
@@ -4372,7 +4642,8 @@
       maxLimit: solvedConfig.maxLimit,
       totalCards: solvedConfig.totalCards,
       gameMode: solvedConfig.gameMode,
-      jokerMode: solvedConfig.jokerMode || 'color_hybrid'
+      jokerMode: solvedConfig.jokerMode || 'color_hybrid',
+      jokerThrow: solvedConfig.jokerThrow || 'allow'
     });
   }
 
@@ -4431,7 +4702,8 @@
             maxLimit: solvedConfig.maxLimit,
             totalCards: solvedConfig.totalCards,
             gameMode: solvedConfig.gameMode,
-            jokerMode: solvedConfig.jokerMode || 'color_hybrid'
+            jokerMode: solvedConfig.jokerMode || 'color_hybrid',
+            jokerThrow: solvedConfig.jokerThrow || 'allow'
           });
         }
       }
@@ -4519,10 +4791,11 @@
     const atk = parseInt(firstAttackerEl.value, 10);
     const maxLimit = parseInt(maxTableCardsEl.value, 10);
     const gameMode = gameModeSelectEl.value;
-    const jokerMode = jokerModeSelectEl.value || savedJokerMode || 'color_hybrid';
-    const rootState = { h1Lo, h1Hi, h2Lo, h2Hi, tblLo: 0, tblHi: 0, atk, ph: 0, unb: -1, left: 0 };
+    const jokerMode = jokerModeSelectEl.value || savedJokerMode || 'super_equal';
+    const jokerThrow = jokerThrowSelectEl.value || savedJokerThrow || 'allow';
+    const rootState = { h1Lo, h1Hi, h2Lo, h2Hi, tblLo: 0, tblHi: 0, atk, ph: 0, unb: -1, left: 0, trump };
 
-    solvedConfig = { trump, maxLimit, totalCards: deckSize, gameMode, jokerMode, firstAttacker: atk };
+    solvedConfig = { trump, maxLimit, totalCards: deckSize, gameMode, jokerMode, jokerThrow, firstAttacker: atk };
     treeHistory = [{ state: rootState, pairs: [], moveLabel: 'Старт', terminalVal: null }];
     renderExplorerBoard();
     document.getElementById('movesList').innerHTML = '<div class="notice">Выполняется поиск оптимальных ходов...</div>';
@@ -4548,7 +4821,8 @@
       totalCards: deckSize,
       clearCache: false,
       gameMode,
-      jokerMode
+      jokerMode,
+      jokerThrow
     });
   }
 
@@ -4599,7 +4873,8 @@
   let batchRecords = [];
   let lastBatchMode = 'exhaustive';
   let lastBatchGameMode = 'classic';
-  let lastBatchJokerMode = 'color_hybrid';
+  let lastBatchJokerMode = 'super_equal';
+  let lastBatchJokerThrow = 'allow';
   let lastBatchTrump = 1;
   let lastBatchMaxTable = '6';
   const batchFixedOwners = new Int8Array(54);
@@ -4611,22 +4886,48 @@
   const batchTrumpEl = document.getElementById('batchTrump');
   const batchGameModeEl = document.getElementById('batchGameMode');
   const batchJokerModeEl = document.getElementById('batchJokerMode');
+  const batchJokerThrowEl = document.getElementById('batchJokerThrow');
   const batchModeEl = document.getElementById('batchMode');
+  const batchTargetCardFieldEl = document.getElementById('batchTargetCardField');
+  const batchTargetCardEl = document.getElementById('batchTargetCard');
 
-  let savedBatchJokerMode = 'color_hybrid';
+  let savedBatchJokerMode = 'super_equal';
+  let savedBatchJokerThrow = 'allow';
   function syncBatchJokerModeControl() {
     const enabled = parseInt(batchPoolEl.value, 10) === 54;
     const field = batchJokerModeEl.closest('.field');
     if (field) field.classList.toggle('is-disabled', !enabled);
+    const throwField = batchJokerThrowEl.closest('.field');
+    if (throwField) throwField.classList.toggle('is-disabled', !enabled);
     if (!enabled) {
       if (batchJokerModeEl.value) savedBatchJokerMode = batchJokerModeEl.value;
       batchJokerModeEl.value = '';
       batchJokerModeEl.disabled = true;
       batchJokerModeEl.title = 'Доступно только для колоды 54 карты (с джокерами)';
+      if (batchJokerThrowEl.value) savedBatchJokerThrow = batchJokerThrowEl.value;
+      batchJokerThrowEl.value = '';
+      batchJokerThrowEl.disabled = true;
+      batchJokerThrowEl.title = 'Доступно только для колоды 54 карты (с джокерами)';
     } else {
+      const noTrump = parseInt(batchTrumpEl.value, 10) === 4;
+      Array.from(batchJokerModeEl.options).forEach(opt => {
+        if (opt.value === 'color_hybrid' || opt.value === 'super_hierarchy') {
+          opt.disabled = noTrump;
+        }
+      });
+      if (noTrump && (savedBatchJokerMode === 'color_hybrid' || savedBatchJokerMode === 'super_hierarchy')) {
+        savedBatchJokerMode = savedBatchJokerMode === 'super_hierarchy' ? 'super_equal' : 'strict_color';
+      }
       batchJokerModeEl.disabled = false;
-      batchJokerModeEl.value = savedBatchJokerMode || 'color_hybrid';
-      batchJokerModeEl.title = 'При подкидывании оба джокера считаются картами одного ранга (джокер к джокеру)';
+      batchJokerModeEl.value = savedBatchJokerMode || 'super_equal';
+      batchJokerThrowEl.disabled = false;
+      batchJokerThrowEl.value = savedBatchJokerThrow || 'allow';
+      batchJokerModeEl.title = noTrump
+        ? 'В режиме «Без козыря» доступны только режимы джокеров без привязки к цвету козыря'
+        : (savedBatchJokerThrow === 'deny'
+          ? 'Подкидывание джокеров отключено: ими можно только заходить и отбиваться'
+          : 'При подкидывании оба джокера считаются картами одного ранга (джокер к джокеру)');
+      batchJokerThrowEl.title = 'Определяет, можно ли подкидывать второй джокер, когда первый уже на столе';
     }
   }
   const batchFilterEl = document.getElementById('batchFilter');
@@ -4803,13 +5104,26 @@
 
   function updateBatchEstimate() {
     syncBatchPoolConstraints();
+    syncBatchTargetCardOptions();
     const n1 = Math.max(1, parseInt(batchN1El.value, 10) || 1);
     const n2 = Math.max(1, parseInt(batchN2El.value, 10) || 1);
     const pool = parseInt(batchPoolEl.value, 10);
-    const { f1, f2, excluded } = getBatchFixedLists();
-    const availablePool = pool - excluded.length;
+    const { f1: rawF1, f2, excluded } = getBatchFixedLists();
+    const f1 = rawF1.slice();
+    const targetCard = getSelectedTargetCard();
     const estimateEl = document.getElementById('batchComboEstimate');
     const startBtn = document.getElementById('startBatchBtn');
+
+    if (isTargetCardSearchMode(batchModeEl.value)) {
+      if (targetCard < 0 || batchFixedOwners[targetCard] === 2 || batchFixedOwners[targetCard] === 3) {
+        estimateEl.textContent = 'Ошибка: выберите целевую карту И1, которая не исключена и не отдана И2';
+        if (!batchRunning) startBtn.disabled = true;
+        return;
+      }
+      if (!f1.includes(targetCard)) f1.push(targetCard);
+    }
+
+    const availablePool = pool - excluded.length;
 
     if (n1 + n2 > availablePool) {
       estimateEl.textContent = excluded.length > 0
@@ -4819,7 +5133,9 @@
       return;
     }
     if (f1.length > n1 || f2.length > n2) {
-      estimateEl.textContent = 'Ошибка: фиксированных карт больше размера руки';
+      estimateEl.textContent = isTargetCardSearchMode(batchModeEl.value) && !rawF1.includes(targetCard)
+        ? 'Ошибка: рука И1 уже полностью заполнена другими фиксированными картами (увеличьте число карт И1 или освободите слот)'
+        : 'Ошибка: фиксированных карт больше размера руки';
       if (!batchRunning) startBtn.disabled = true;
       return;
     }
@@ -4840,8 +5156,50 @@
     return mode === 'zugzwang' || mode === 'zugzwang_p1_draw' || mode === 'zugzwang_draw_p2';
   }
 
+  function isTargetCardSearchMode(mode) {
+    return mode === 'only_one_win_p1_card' || mode === 'only_one_draw_p1_card';
+  }
+
   function isUniqueMoveMode(mode) {
-    return mode === 'only_one_win_p1' || mode === 'only_one_draw_p1';
+    return mode === 'only_one_win_p1' || mode === 'only_one_draw_p1' || isTargetCardSearchMode(mode);
+  }
+
+  function getSelectedTargetCard() {
+    if (!isTargetCardSearchMode(batchModeEl.value)) return -1;
+    const v = parseInt(batchTargetCardEl.value, 10);
+    return Number.isNaN(v) ? -1 : v;
+  }
+
+  function syncBatchTargetCardOptions() {
+    const show = isTargetCardSearchMode(batchModeEl.value);
+    batchTargetCardFieldEl.style.display = show ? 'flex' : 'none';
+    if (!show) return;
+    const poolSize = parseInt(batchPoolEl.value, 10);
+    const { deck, cards } = getBatchPoolRanksAndCards(poolSize);
+    const ranks = getRanksForSize(deck);
+    const prevVal = batchTargetCardEl.value;
+    batchTargetCardEl.innerHTML = '';
+    const sorted = cards.slice().sort((a, b) => {
+      if (a >= 52 || b >= 52) return a - b;
+      const sa = a & 3, sb = b & 3;
+      if (sa !== sb) return sa - sb;
+      return (a >> 2) - (b >> 2);
+    });
+    let firstValid = null;
+    let prevStillValid = false;
+    sorted.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = String(c);
+      const owner = batchFixedOwners[c];
+      const disabled = owner === 2 || owner === 3;
+      opt.disabled = disabled;
+      opt.textContent = cardLabel(c, ranks) + (owner === 1 ? ' (у И1)' : owner === 2 ? ' (у И2)' : owner === 3 ? ' (искл.)' : '');
+      if (!disabled && firstValid === null) firstValid = String(c);
+      if (!disabled && String(c) === prevVal) prevStillValid = true;
+      batchTargetCardEl.appendChild(opt);
+    });
+    if (prevStillValid) batchTargetCardEl.value = prevVal;
+    else if (firstValid !== null) batchTargetCardEl.value = firstValid;
   }
 
   function isSpecialSearchMode(mode) {
@@ -4851,11 +5209,11 @@
   function syncBatchGameModeConstraints() {
     const noDraw = batchGameModeEl.value !== 'classic';
     Array.from(batchModeEl.options).forEach(opt => {
-      if (opt.value === 'zugzwang_p1_draw' || opt.value === 'zugzwang_draw_p2' || opt.value === 'only_one_draw_p1') {
+      if (opt.value === 'zugzwang_p1_draw' || opt.value === 'zugzwang_draw_p2' || opt.value === 'only_one_draw_p1' || opt.value === 'only_one_draw_p1_card') {
         opt.disabled = noDraw;
       }
     });
-    if (noDraw && (batchModeEl.value === 'zugzwang_p1_draw' || batchModeEl.value === 'zugzwang_draw_p2' || batchModeEl.value === 'only_one_draw_p1')) {
+    if (noDraw && (batchModeEl.value === 'zugzwang_p1_draw' || batchModeEl.value === 'zugzwang_draw_p2' || batchModeEl.value === 'only_one_draw_p1' || batchModeEl.value === 'only_one_draw_p1_card')) {
       batchModeEl.value = 'exhaustive';
     }
     const drawFilterOpt = Array.from(batchFilterEl.options).find(o => o.value === '0');
@@ -4869,12 +5227,12 @@
   function configureBatchKPIHeaders(mode) {
     const isSpecial = isSpecialSearchMode(mode);
     document.getElementById('kpiTotalLbl').textContent = 'Проверено эндшпилей';
-    if (mode === 'only_one_win_p1') {
-      document.getElementById('kpiP1Lbl').textContent = 'Ровно 1 победный ход И1';
+    if (mode === 'only_one_win_p1' || mode === 'only_one_win_p1_card') {
+      document.getElementById('kpiP1Lbl').textContent = mode === 'only_one_win_p1_card' ? 'Найдено (единств. победа картой)' : 'Ровно 1 победный ход И1';
       document.getElementById('kpiP2Lbl').textContent = 'Есть победный ход И1';
       document.getElementById('kpiDrawLbl').textContent = 'Без побед И1';
-    } else if (mode === 'only_one_draw_p1') {
-      document.getElementById('kpiP1Lbl').textContent = 'Ровно 1 ход на ничью И1';
+    } else if (mode === 'only_one_draw_p1' || mode === 'only_one_draw_p1_card') {
+      document.getElementById('kpiP1Lbl').textContent = mode === 'only_one_draw_p1_card' ? 'Найдено (единств. ничья картой)' : 'Ровно 1 ход на ничью И1';
       document.getElementById('kpiP2Lbl').textContent = 'Лучший исход — ничья';
       document.getElementById('kpiDrawLbl').textContent = 'Прочих раскладов';
     } else {
@@ -4910,8 +5268,8 @@
     filtered.forEach((rec, idx) => {
       const tr = document.createElement('tr');
       const ranks = getRanksForSize(rec.deckSize);
-      const isUniqueWin = lastBatchMode === 'only_one_win_p1';
-      const isUniqueDraw = lastBatchMode === 'only_one_draw_p1';
+      const isUniqueWin = lastBatchMode === 'only_one_win_p1' || lastBatchMode === 'only_one_win_p1_card';
+      const isUniqueDraw = lastBatchMode === 'only_one_draw_p1' || lastBatchMode === 'only_one_draw_p1_card';
       const c1 = sortCardsForDisplay(rec.c1, trump).map(c => {
         const cardHtml = renderCardHTML(c, trump, ranks, lastBatchJokerMode);
         if ((isUniqueWin || isUniqueDraw) && c === rec.uniqueCard) {
@@ -4940,7 +5298,8 @@
         firstAttackerEl.value = '0';
         maxTableCardsEl.value = maxTable;
         gameModeSelectEl.value = lastBatchGameMode;
-        savedJokerMode = lastBatchJokerMode || 'color_hybrid';
+        savedJokerMode = lastBatchJokerMode || 'super_equal';
+        savedJokerThrow = lastBatchJokerThrow || 'allow';
         syncJokerModeControl();
         renderDeckGrid();
         renderSetupHands();
@@ -4981,10 +5340,20 @@
     const trump = parseInt(batchTrumpEl.value, 10);
     const maxLimit = parseInt(document.getElementById('batchMaxTable').value, 10);
     const gameMode = batchGameModeEl.value;
-    const jokerMode = batchJokerModeEl.value || savedBatchJokerMode || 'color_hybrid';
+    const jokerMode = batchJokerModeEl.value || savedBatchJokerMode || 'super_equal';
+    const jokerThrow = batchJokerThrowEl.value || savedBatchJokerThrow || 'allow';
     const mode = batchModeEl.value;
     const limit = Math.max(1, parseInt(document.getElementById('batchLimit').value, 10) || 1000);
-    const { f1, f2, excluded } = getBatchFixedLists();
+    const { f1: rawF1, f2, excluded } = getBatchFixedLists();
+    const f1 = rawF1.slice();
+    const targetCard = getSelectedTargetCard();
+    if (isTargetCardSearchMode(mode)) {
+      if (targetCard < 0 || batchFixedOwners[targetCard] === 2 || batchFixedOwners[targetCard] === 3) {
+        document.getElementById('batchStatus').textContent = 'Ошибка: выберите корректную целевую карту И1.';
+        return;
+      }
+      if (!f1.includes(targetCard)) f1.push(targetCard);
+    }
     const availablePool = poolSize - excluded.length;
 
     if (n1 + n2 > availablePool) {
@@ -5008,6 +5377,7 @@
     lastBatchMode = mode;
     lastBatchGameMode = gameMode;
     lastBatchJokerMode = jokerMode;
+    lastBatchJokerThrow = jokerThrow;
     lastBatchTrump = trump;
     lastBatchMaxTable = String(maxLimit);
     batchRecords = [];
@@ -5071,8 +5441,10 @@
       maxLimit,
       mode,
       targetCount,
+      targetCard,
       gameMode,
-      jokerMode
+      jokerMode,
+      jokerThrow
     });
   }
 
@@ -5165,11 +5537,18 @@
     renderSetupHands();
   });
 
-  [trumpSelectEl, firstAttackerEl, maxTableCardsEl, gameModeSelectEl, jokerModeSelectEl].forEach(el => {
+  [trumpSelectEl, firstAttackerEl, maxTableCardsEl, gameModeSelectEl, jokerModeSelectEl, jokerThrowSelectEl].forEach(el => {
     el.addEventListener('change', () => {
       cancelSingleSolve({ silent: true });
       if (el === jokerModeSelectEl && jokerModeSelectEl.value) {
         savedJokerMode = jokerModeSelectEl.value;
+      }
+      if (el === jokerThrowSelectEl && jokerThrowSelectEl.value) {
+        savedJokerThrow = jokerThrowSelectEl.value;
+        syncJokerModeControl();
+      }
+      if (el === trumpSelectEl) {
+        syncJokerModeControl();
       }
       if (el === trumpSelectEl || el === jokerModeSelectEl) {
         renderDeckGrid();
@@ -5220,7 +5599,8 @@
       maxLimit: solvedConfig.maxLimit,
       totalCards: solvedConfig.totalCards,
       gameMode: solvedConfig.gameMode,
-      jokerMode: solvedConfig.jokerMode || 'color_hybrid'
+      jokerMode: solvedConfig.jokerMode || 'color_hybrid',
+      jokerThrow: solvedConfig.jokerThrow || 'allow'
     });
   });
 
@@ -5246,7 +5626,8 @@
       maxLimit: solvedConfig.maxLimit,
       totalCards: solvedConfig.totalCards,
       gameMode: solvedConfig.gameMode,
-      jokerMode: solvedConfig.jokerMode || 'color_hybrid'
+      jokerMode: solvedConfig.jokerMode || 'color_hybrid',
+      jokerThrow: solvedConfig.jokerThrow || 'allow'
     });
   });
 
@@ -5270,7 +5651,12 @@
   });
 
   batchTrumpEl.addEventListener('change', () => {
+    syncBatchJokerModeControl();
     renderBatchFixedGrid();
+  });
+
+  batchTargetCardEl.addEventListener('change', () => {
+    updateBatchEstimate();
   });
 
   batchGameModeEl.addEventListener('change', () => {
@@ -5288,6 +5674,13 @@
     }
   });
 
+  batchJokerThrowEl.addEventListener('change', () => {
+    if (batchJokerThrowEl.value) {
+      savedBatchJokerThrow = batchJokerThrowEl.value;
+      syncBatchJokerModeControl();
+    }
+  });
+
   document.getElementById('startBatchBtn').addEventListener('click', startBatch);
   document.getElementById('stopBatchBtn').addEventListener('click', stopBatch);
   batchFilterEl.addEventListener('change', renderBatchTable);
@@ -5295,8 +5688,8 @@
   // ===== POSITION NOTATION & URL SHARING =====
   const GAME_MODE_TO_CODE = { classic: 'c', no_draw_atk: 'a', no_draw_def: 'd' };
   const CODE_TO_GAME_MODE = { c: 'classic', a: 'no_draw_atk', d: 'no_draw_def' };
-  const JOKER_MODE_TO_CODE = { color_hybrid: 'ch', strict_color: 'sc', super_hierarchy: 'sh', super_equal: 'se' };
-  const CODE_TO_JOKER_MODE = { ch: 'color_hybrid', sc: 'strict_color', sh: 'super_hierarchy', se: 'super_equal' };
+  const JOKER_MODE_TO_CODE = { color_hybrid: 'ch', strict_color: 'sc', super_hierarchy: 'sh', super_equal: 'se', super_trump_change: 'stc' };
+  const CODE_TO_JOKER_MODE = { ch: 'color_hybrid', sc: 'strict_color', sh: 'super_hierarchy', se: 'super_equal', stc: 'super_trump_change' };
 
   function encodeOwnersToBase36(player) {
     let mask = 0n;
@@ -5325,30 +5718,34 @@
 
   function encodeCurrentPositionHash() {
     const gm = GAME_MODE_TO_CODE[gameModeSelectEl.value] || 'c';
-    const jmVal = jokerModeSelectEl.value || savedJokerMode || 'color_hybrid';
+    const jmVal = jokerModeSelectEl.value || savedJokerMode || 'super_equal';
     const jm = JOKER_MODE_TO_CODE[jmVal] || 'ch';
+    const jtVal = jokerThrowSelectEl.value || savedJokerThrow || 'allow';
+    const jt = jtVal === 'deny' ? 'd' : 'a';
     const h1 = encodeOwnersToBase36(1);
     const h2 = encodeOwnersToBase36(2);
-    return `pos=v1.${deckSize}.${getTrump()}.${firstAttackerEl.value}.${maxTableCardsEl.value}.${gm}.${jm}.${h1}.${h2}`;
+    return `pos=v1.${deckSize}.${getTrump()}.${firstAttackerEl.value}.${maxTableCardsEl.value}.${gm}.${jm}.${h1}.${h2}.${jt}`;
   }
 
   function applyPositionFromHash() {
     const raw = (window.location.hash || '').replace(/^#/, '');
     if (!raw.startsWith('pos=v1.')) return false;
     const parts = raw.slice('pos=v1.'.length).split('.');
-    if (parts.length !== 8) return false;
-    const [dStr, tStr, fStr, mStr, gmCode, jmCode, h1Str, h2Str] = parts;
+    if (parts.length !== 8 && parts.length !== 9) return false;
+    const [dStr, tStr, fStr, mStr, gmCode, jmCode, h1Str, h2Str, jtCode] = parts;
     const d = parseInt(dStr, 10);
     const t = parseInt(tStr, 10);
     const f = parseInt(fStr, 10);
     const m = parseInt(mStr, 10);
     if (![36, 52, 54].includes(d)) return false;
-    if (!(t >= 0 && t <= 3)) return false;
+    if (!(t >= 0 && t <= 4)) return false;
     if (f !== 0 && f !== 1) return false;
     if (![5, 6, 54].includes(m)) return false;
     const gm = CODE_TO_GAME_MODE[gmCode];
     const jm = CODE_TO_JOKER_MODE[jmCode];
     if (!gm || !jm) return false;
+    if (jtCode !== undefined && jtCode !== 'a' && jtCode !== 'd') return false;
+    const jt = jtCode === 'd' ? 'deny' : 'allow';
 
     const prevOwners = new Int8Array(owners);
     owners.fill(0);
@@ -5364,6 +5761,7 @@
     maxTableCardsEl.value = String(m);
     gameModeSelectEl.value = gm;
     savedJokerMode = jm;
+    savedJokerThrow = jt;
     syncJokerModeControl();
     renderDeckGrid();
     renderSetupHands();
@@ -5559,12 +5957,13 @@
     const atk = parseInt(firstAttackerEl.value, 10);
     const maxLimit = parseInt(maxTableCardsEl.value, 10);
     const gameMode = gameModeSelectEl.value;
-    const jokerMode = jokerModeSelectEl.value || savedJokerMode || 'color_hybrid';
-    const key = `${deckSize}|${trump}|${atk}|${maxLimit}|${gameMode}|${jokerMode}|${h1Lo}|${h1Hi}|${h2Lo}|${h2Hi}`;
+    const jokerMode = jokerModeSelectEl.value || savedJokerMode || 'super_equal';
+    const jokerThrow = jokerThrowSelectEl.value || savedJokerThrow || 'allow';
+    const key = `${deckSize}|${trump}|${atk}|${maxLimit}|${gameMode}|${jokerMode}|${jokerThrow}|${h1Lo}|${h1Hi}|${h2Lo}|${h2Hi}`;
     return {
       c1, c2, total: c1 + c2, key,
-      state: { h1Lo, h1Hi, h2Lo, h2Hi, tblLo: 0, tblHi: 0, atk, ph: 0, unb: -1, left: 0 },
-      config: { trump, maxLimit, totalCards: deckSize, gameMode, jokerMode, firstAttacker: atk }
+      state: { h1Lo, h1Hi, h2Lo, h2Hi, tblLo: 0, tblHi: 0, atk, ph: 0, unb: -1, left: 0, trump },
+      config: { trump, maxLimit, totalCards: deckSize, gameMode, jokerMode, jokerThrow, firstAttacker: atk }
     };
   }
 
@@ -5618,12 +6017,16 @@
     const n = treeData.nodes[nodeId];
     if (!n) return;
     const { trump, totalCards, jokerMode } = treeConfig;
+    const activeTrump = (jokerMode === 'super_trump_change' && n.state && typeof n.state.trump === 'number') ? n.state.trump : trump;
     const ranks = getRanksForSize(totalCards);
-    const p1 = sortCardsForDisplay(loHiToCards(n.state.h1Lo, n.state.h1Hi, totalCards), trump);
-    const p2 = sortCardsForDisplay(loHiToCards(n.state.h2Lo, n.state.h2Hi, totalCards), trump);
+    const p1 = sortCardsForDisplay(loHiToCards(n.state.h1Lo, n.state.h1Hi, totalCards), activeTrump);
+    const p2 = sortCardsForDisplay(loHiToCards(n.state.h2Lo, n.state.h2Hi, totalCards), activeTrump);
     const tblHtml = n.pairs && n.pairs.length
-      ? n.pairs.map(p => `<span class="pair-slot">${renderCardHTML(p.atk, trump, ranks, jokerMode)}${p.def !== null ? '→' + renderCardHTML(p.def, trump, ranks, jokerMode) : '?'}</span>`).join(' ')
+      ? n.pairs.map(p => `<span class="pair-slot">${renderCardHTML(p.atk, activeTrump, ranks, jokerMode)}${p.def !== null ? '→' + renderCardHTML(p.def, activeTrump, ranks, jokerMode) : '?'}</span>`).join(' ')
       : '<span style="color:var(--muted);font-size:0.78rem;">стол пуст</span>';
+    const trumpTag = jokerMode === 'super_trump_change'
+      ? ` • <span style="color:#fde68a;font-weight:700;">${activeTrump === 4 ? 'Без козыря' : 'Козырь: ' + SUITS[activeTrump]}</span>`
+      : '';
     const nextLbl = n.isTerminal ? 'Финал партии' : (n.nextActor === 0 ? 'Ход Игрока 1' : 'Ход Игрока 2');
     const dupLbl = n.isDuplicate ? ' • <span class="draw-text">Повтор позиции (↺)</span>' : '';
 
@@ -5635,9 +6038,9 @@
           <span class="stats-line">${nextLbl}${dupLbl}</span>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:0.8rem;">
-          <span><span class="p1-text" style="font-weight:700;">И1:</span> ${p1.length ? p1.map(c => renderCardHTML(c, trump, ranks, jokerMode)).join(' ') : '—'}</span>
-          <span><span class="p2-text" style="font-weight:700;">И2:</span> ${p2.length ? p2.map(c => renderCardHTML(c, trump, ranks, jokerMode)).join(' ') : '—'}</span>
-          <span><span style="color:#6ee7b7;font-weight:700;">Стол:</span> ${tblHtml}</span>
+          <span><span class="p1-text" style="font-weight:700;">И1:</span> ${p1.length ? p1.map(c => renderCardHTML(c, activeTrump, ranks, jokerMode)).join(' ') : '—'}</span>
+          <span><span class="p2-text" style="font-weight:700;">И2:</span> ${p2.length ? p2.map(c => renderCardHTML(c, activeTrump, ranks, jokerMode)).join(' ') : '—'}</span>
+          <span><span style="color:#6ee7b7;font-weight:700;">Стол:</span> ${tblHtml}</span>${trumpTag}
         </div>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -5750,6 +6153,9 @@
       else if (node.moveType === 'THROW') tokens.push({ kind: 'txt', text: 'Подкинуть' });
       else if (node.moveType === 'THROW_TAKE') tokens.push({ kind: 'txt', text: 'Подкинуть еще' });
       tokens.push({ kind: 'card', card: node.card, text: node.card === 52 ? 'Ч🃏' : node.card === 53 ? 'К🃏' : cardLabel(node.card, ranks) });
+      if (typeof node.newTrump === 'number' && node.newTrump >= 0) {
+        tokens.push({ kind: 'txt', text: '→' + SUITS[node.newTrump] });
+      }
     } else {
       tokens.push({ kind: 'txt', text: node.shortLabel });
     }
@@ -6077,7 +6483,7 @@
 
       const who = n.val === 1 ? 'Победа Игрока 1' : (n.val === -1 ? 'Победа Игрока 2' : 'Ничья');
       const dist = (typeof n.plies === 'number' && n.plies < 9999) ? ` · ${n.plies} ${pluralizeMoves(n.plies)}` : (n.plies >= 9999 ? ' · ∞' : '');
-      const cfgTrump = treeConfig ? treeConfig.trump : getTrump();
+      const cfgTrump = (treeConfig && treeConfig.jokerMode === 'super_trump_change' && n.state && typeof n.state.trump === 'number') ? n.state.trump : (treeConfig ? treeConfig.trump : getTrump());
       const cfgRanks = getRanksForSize(treeConfig ? treeConfig.totalCards : deckSize);
 
       appendSvgNodeContent(svgNS, g, n, p, cfgTrump, cfgRanks, who, dist);
@@ -6228,6 +6634,7 @@
       totalCards: setup.config.totalCards,
       gameMode: setup.config.gameMode,
       jokerMode: setup.config.jokerMode,
+      jokerThrow: setup.config.jokerThrow,
       maxNodes: 4000
     });
   }
@@ -6335,7 +6742,7 @@
     });
   });
 
-// ===== MOBILE JOKER GPU BURST SCHEDULER (2s every 20s, pauses when tab hidden) =====
+// ===== MOBILE JOKER GPU BURST SCHEDULER (2s every 20s; chameleon 1s every 10s; pauses when tab hidden) =====
   (() => {
     const tabSingle = document.getElementById('tab-single');
     if (!tabSingle) return;
@@ -6343,16 +6750,23 @@
     const prefersReduced = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const BURST_MS = 2050;
     const PAUSE_MS = 20000;
+    const CHAM_BURST_MS = 1050;
+    const CHAM_PAUSE_MS = 10000;
     let burstTimer = null;
     let cycleTimer = null;
+    let chamBurstTimer = null;
+    let chamCycleTimer = null;
 
     function clearTimers() {
       if (burstTimer) { clearTimeout(burstTimer); burstTimer = null; }
       if (cycleTimer) { clearTimeout(cycleTimer); cycleTimer = null; }
+      if (chamBurstTimer) { clearTimeout(chamBurstTimer); chamBurstTimer = null; }
+      if (chamCycleTimer) { clearTimeout(chamCycleTimer); chamCycleTimer = null; }
     }
 
     function triggerBurst() {
-      clearTimers();
+      if (burstTimer) { clearTimeout(burstTimer); burstTimer = null; }
+      if (cycleTimer) { clearTimeout(cycleTimer); cycleTimer = null; }
       if (document.hidden || prefersReduced()) {
         tabSingle.classList.remove('joker-burst-active');
         return;
@@ -6371,16 +6785,40 @@
       }, BURST_MS);
     }
 
+    function triggerChameleonBurst() {
+      if (chamBurstTimer) { clearTimeout(chamBurstTimer); chamBurstTimer = null; }
+      if (chamCycleTimer) { clearTimeout(chamCycleTimer); chamCycleTimer = null; }
+      if (document.hidden || prefersReduced()) {
+        tabSingle.classList.remove('joker-chameleon-burst-active');
+        return;
+      }
+      if (!isMobileMedia()) {
+        tabSingle.classList.remove('joker-chameleon-burst-active');
+        chamCycleTimer = setTimeout(triggerChameleonBurst, CHAM_PAUSE_MS);
+        return;
+      }
+      tabSingle.classList.remove('joker-chameleon-burst-active');
+      void tabSingle.offsetWidth;
+      tabSingle.classList.add('joker-chameleon-burst-active');
+      chamBurstTimer = setTimeout(() => {
+        tabSingle.classList.remove('joker-chameleon-burst-active');
+        chamCycleTimer = setTimeout(triggerChameleonBurst, CHAM_PAUSE_MS);
+      }, CHAM_BURST_MS);
+    }
+
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
         clearTimers();
         tabSingle.classList.remove('joker-burst-active');
+        tabSingle.classList.remove('joker-chameleon-burst-active');
       } else {
         cycleTimer = setTimeout(triggerBurst, 1500);
+        chamCycleTimer = setTimeout(triggerChameleonBurst, 1500);
       }
     });
 
     cycleTimer = setTimeout(triggerBurst, 1200);
+    chamCycleTimer = setTimeout(triggerChameleonBurst, 1200);
   })();
 })();
 </script>
